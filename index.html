@@ -241,6 +241,25 @@ button.pz{cursor:pointer}button.pz:disabled{opacity:.25}
 .bchip.got{background:var(--teal);color:#06303d;border-color:var(--teal)}
 .feed li.bon{border-color:var(--teal);background:rgba(111,227,212,.1)}
 .qbonus{background:#f2fbf9}.qbonus .zn{background:#0f766e!important}
+.wbox{margin-top:18px;padding:14px 16px;border-radius:14px;background:#fff8e6;border:1.5px solid var(--paperline)}
+.wbox h3{font-size:22px;color:#6b3a0e;margin-bottom:4px}
+.wcards{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.wcard{font:inherit;text-align:left;display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:12px;border:2px solid #3b2a1a;background:#fffaf0;color:var(--paperink);cursor:pointer;box-shadow:0 2px 0 #3b2a1a}
+.wcard b{font-family:Jua;font-weight:400;font-size:22px;color:#a3460c}.wcard span{font-size:14px;line-height:1.45}
+.wcard i{font-style:normal;font-size:12px;color:#7a6448;margin-top:4px}
+.wcard.wlock{cursor:default;opacity:.55;border-style:dashed;box-shadow:none;background:rgba(255,250,240,.6)}.wcard.wlock b{color:#7a6448}
+.wcard.picked{background:linear-gradient(180deg,#ffd27a,#ffb347);border-color:#b8590c;box-shadow:0 0 0 3px rgba(255,159,46,.4),0 2px 0 #b8590c}.wcard.picked i{color:#2a1606;font-weight:700}
+.wcards.big{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}.wcards.big .wcard b{font-size:28px}.wcards.big .wcard span{font-size:15px}
+.gate .wcard,.bagw .wcard{border-color:rgba(243,201,105,.5);background:rgba(255,255,255,.06);color:#f4ecda;box-shadow:none}.gate .wcard b{color:#ffcf7a}
+.bagw{margin:0 0 12px}.bagw summary{cursor:pointer;color:var(--gold);font-family:Jua;margin-bottom:8px}
+.wgroup{margin-bottom:22px}.wgroup h2{font-size:26px;color:#fff4dc;margin-bottom:10px;display:flex;gap:10px;align-items:center}.wgroup h2 span{font-size:14px;color:var(--gold);border:1px solid rgba(243,201,105,.5);border-radius:99px;padding:2px 10px}
+.pickbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px;padding:10px 16px;border-radius:16px;background:rgba(9,11,30,.75);border:2px solid #d9b25c;max-width:640px}
+.pickbar .face{width:60px;height:60px}.pickbar small{display:block;color:#b8b2a2}.pickbar b{font-size:26px;color:#ffcf7a}.pickbar>div{flex:1}
+.pwords{display:grid;grid-template-columns:1fr 1fr;gap:4mm 6mm}
+.pwg{break-inside:avoid}.pwh{font-family:Jua,sans-serif;font-size:11pt;color:#fff;background:#1b2756;border-radius:99px;padding:.6mm 4mm;display:inline-block;margin-bottom:1.5mm}
+.pw{display:grid;grid-template-columns:5mm 24mm 1fr;gap:2mm;align-items:start;font-size:10pt;line-height:1.4;padding:1.2mm 0;border-bottom:1px dotted #c8cede}
+.pw b{font-family:Jua,sans-serif;font-weight:400;font-size:13pt;color:#a3460c}.pck{width:4mm;height:4mm;border:1.2px solid #1b2756;border-radius:50%;margin-top:1mm}
+.pmemo{margin-top:6mm;display:grid;grid-template-columns:30mm 1fr;gap:5mm 3mm;align-items:end;font-size:11pt}.pmemo b{font-family:Jua,sans-serif;font-weight:400}.pline{border-bottom:1.2px solid #1b2756;height:8mm}
 /* ===== A4 인쇄물 ===== */
 .sheets{display:grid;justify-content:center;gap:24px;padding:24px 12px 60px;overflow-x:auto}
 .sheet{position:relative;width:210mm;height:297mm;padding:12mm 11mm 14mm;background:#fff;color:#1b2756;box-shadow:0 10px 40px rgba(0,0,0,.5);font-family:"Gowun Dodum","Noto Sans KR",sans-serif;overflow:hidden;color-scheme:light}
@@ -325,7 +344,7 @@ const PASS = "우리말사랑";
 
 /* 구역 순서와 암호 순서가 다르다: 열쇠 낱말 가나다순 → 노을(우) 댓글(리) 샛길(말) 정구지(사) 한글(랑) */
 const ZONES = [
- {no:1,id:"zone1",token:"z1-wh7q",name:"낱말 보관소",letter:"말",key:"샛길",env:"214",
+ {no:1,id:"zone1",words:[["샛길", "큰길에서 갈라져 나간 작은 길. 사이로 난 길."], ["도랑", "매우 좁고 작은 개울."], ["윤슬", "햇빛이나 달빛에 비치어 반짝이는 잔물결."]],token:"z1-wh7q",name:"낱말 보관소",letter:"말",key:"샛길",env:"214",
   ulli:"낱말 보관소의 이름표가 다 지워지고 <b>첫소리(초성)</b>만 남았어요. 뜻풀이를 보고 사전에서 낱말을 찾아 이름표를 되살려 주세요!",
   mission:"초성과 뜻풀이를 보고 낱말을 입력하세요. 사전에서 뜻을 꼭 확인하세요.",
   qs:[
@@ -337,7 +356,7 @@ const ZONES = [
          "세 번째 낱말은 3차시 AI 표현 연구소에서 다시 만나요. 두 글자, ‘윤’으로 시작해요."],
   explain:"샛길·도랑·윤슬 모두 고유어예요. ‘작은 물길’, ‘반짝이는 물결’이라고 풀어 쓰는 대신 꼭 맞는 낱말 하나를 고르면 장면이 훨씬 또렷해져요. ‘윤슬’은 3차시 표현 활동에서 다시 쓰여요.",
   rec:"되살린 낱말 세 개와 사전 뜻풀이"},
- {no:2,id:"zone2",token:"z2-ka3m",name:"우리말 마을",letter:"우",key:"노을",env:"358",
+ {no:2,id:"zone2",words:[["노을", "해가 뜨거나 질 무렵, 하늘이 햇빛에 물들어 벌겋게 보이는 현상."], ["물결", "물이 움직여 그 표면이 높아졌다 낮아졌다 하는 움직임. 또는 그 모양."], ["시냇물", "시내에서 흐르는 물."], ["나들이", "집을 떠나 가까운 곳에 잠시 다녀오는 일."]],token:"z2-ka3m",name:"우리말 마을",letter:"우",key:"노을",env:"358",
   ulli:"우리말 마을 주민 명부가 뒤섞였어요! 낱말 카드 12장을 <b>고유어·한자어·외래어</b>로 정확히 나눠야 마을 문이 열려요.",
   mission:"카드를 누를 때마다 분류가 바뀌어요(고유어 → 한자어 → 외래어). 12장을 모두 알맞게 나누세요.",
   qs:[
@@ -349,7 +368,7 @@ const ZONES = [
          "‘빵’은 포르투갈어에서 들어온 외래어, ‘양말’은 한자어예요. 나머지는 생각한 대로예요."],
   explain:"고유어: 나들이·노을·시냇물·물결 / 한자어: 양말(洋襪)·도서관·학교·운동장 / 외래어: 빵(포르투갈어)·버스·컴퓨터·피아노. ‘양말’과 ‘빵’처럼 오래 써서 고유어처럼 느껴지는 말도 뿌리를 찾아보면 다른 곳에서 왔어요.",
   rec:"함정이었던 카드와 그 까닭 (예: 양말 – 한자어 洋襪)"},
- {no:3,id:"zone3",token:"z3-pn8x",name:"역사 기록실",letter:"랑",key:"한글",env:"471",
+ {no:3,id:"zone3",words:[["한글", "우리나라 고유의 글자. ‘큰 글’, ‘하나의 글’이라는 뜻을 담아 주시경이 지은 이름."], ["말모이", "‘말을 모은다’는 뜻. 1910년대 주시경과 제자들이 만들던 우리말 사전 원고의 이름."], ["가갸날", "1926년에 정한 한글날의 처음 이름."]],token:"z3-pn8x",name:"역사 기록실",letter:"랑",key:"한글",env:"471",
   ulli:"역사 기록실의 연표가 뒤죽박죽이 되었어요. 우리말을 지켜 온 <b>조선어학회</b>의 발자취를 일어난 순서대로 다시 놓아 주세요.",
   mission:"사건 카드를 먼저 일어난 것부터 차례로 누르세요. 검색해도 좋아요.",
   qs:[
@@ -361,7 +380,7 @@ const ZONES = [
          "맞춤법을 먼저 정한 뒤 표준어를 정했어요. 한글날의 시작은 그 둘보다 앞서요."],
   explain:"1921 조선어연구회 창립 → 1926 가갸날 제정 → 1933 한글 맞춤법 통일안 → 1936 표준어 사정 → 1942 조선어학회 사건 → 1957 『큰사전』 완간. 원고를 빼앗기고도 끝내 사전을 완성했어요. 우리 탐험대 이름인 ‘말모이’는 1910년대 주시경과 제자들이 만들던 우리말 사전 원고의 이름이에요.",
   rec:"조선어학회가 우리말을 지키려고 한 일 두 가지"},
- {no:4,id:"zone4",token:"z4-tb2r",name:"방언 지도실",letter:"사",key:"정구지",env:"625",
+ {no:4,id:"zone4",words:[["사투리", "어느 한 지방에서만 쓰는, 표준어가 아닌 말."], ["부추", "잎이 가늘고 길며 독특한 향이 나는 채소. 경상도에서는 ‘정구지’라고 해요."], ["정구지", "‘부추’의 경상도 사투리. 울산에서도 즐겨 쓰는 말."]],token:"z4-tb2r",name:"방언 지도실",letter:"사",key:"정구지",env:"625",
   ulli:"방언 지도에서 <b>부추</b>를 부르는 이름표가 떨어져 나갔어요. 지역마다 알맞은 이름표를 다시 붙여 주세요.",
   mission:"지역마다 부추를 부르는 말을 고르세요. 같은 말을 두 번 쓰지 않아요.",
   qs:[
@@ -373,7 +392,7 @@ const ZONES = [
          "제주도는 세 글자예요. 충청남도와 전라도는 한 글자씩, 받침만 달라요(ㄹ)."],
   explain:"경상도 정구지, 전라도 솔, 충청남도 졸, 제주도 세우리. ‘소풀’도 경상·전라 일부에서 쓰는 말이라 남는 이름표였어요. 방언은 틀린 말이 아니라 그 지역의 삶과 문화가 담긴 우리말이에요.",
   rec:"우리 지역(울산)에서 쓰는 방언 하나와 표준어"},
- {no:5,id:"zone5",token:"z5-yc6d",name:"표현 복원실",letter:"리",key:"댓글",env:"803",
+ {no:5,id:"zone5",words:[["잔치", "기쁜 일이 있을 때 음식을 차려 놓고 여러 사람이 모여 즐기는 일."], ["누리", "‘세상’을 예스럽게 이르는 말."], ["누리꾼", "사이버 공간(인터넷)에서 활동하는 사람. ‘네티즌’을 다듬은 우리말."]],token:"z5-yc6d",name:"표현 복원실",letter:"리",key:"댓글",env:"803",
   ulli:"손주가 할머니께 보내려던 메시지에 <b>줄임말과 외래어</b>가 가득해요. 할머니도 바로 알아보실 수 있게 바꿔 주세요!",
   mission:"메시지 속 네 표현을 누구나 알아듣는 우리말로 바꾸고, 줄임말을 쓰는 알맞은 태도를 고르세요.",
   chat:"할머니~ 토욜 생파 사진 단톡방에 올렸어요! 리플 달아 주세요 ㅎㅎ",
@@ -391,21 +410,21 @@ const ZONES = [
 ];
 
 const BONUS = [
- {no:1,id:"bonus1",token:"b1-rk5v",bonus:true,name:"숨은 수수께끼 ①",pts:50,
+ {no:1,id:"bonus1",gift:["시나브로","모르는 사이에 조금씩 조금씩."],token:"b1-rk5v",bonus:true,name:"숨은 수수께끼 ①",pts:50,
   ulli:"앗, 숨은 보너스 QR을 찾았군요! 연구소 낙서판에 이상한 <b>숫자 싸움</b>이 적혀 있어요. 무슨 뜻일까요?",
   mission:"낙서판의 규칙을 보고, 이것이 무엇인지 맞혀 보세요.",
   riddle:"5는 0을 이긴다.<br>0은 2를 이긴다.<br>2는 5를 이긴다.<br><br>이유는 무엇일까?",
   qs:[{type:"text",title:"정답",sub:"네 글자 이상, 우리가 자주 하는 놀이예요.",accept:["가위바위보","가위바위보놀이","가위바위보게임","가위보바위","바위가위보"]}],
   hints:["숫자를 손가락 개수라고 생각해 보세요. 손가락 0개, 2개, 5개를 펴 보면?","주먹(0개)·가위(2개)·보(5개)! 서로 이기고 지는 놀이 이름은?"],
   explain:"손가락 5개는 ‘보’, 0개는 ‘바위’, 2개는 ‘가위’예요. 보는 바위를, 바위는 가위를, 가위는 보를 이기지요. 정답은 <b>가위바위보</b>! 숫자 대신 손 모양을 떠올리면 풀려요."},
- {no:2,id:"bonus2",token:"b2-qm9e",bonus:true,name:"숨은 수수께끼 ②",pts:50,
+ {no:2,id:"bonus2",gift:["달보드레하다","약간 달큼하다. 복숭아처럼 조금 달콤한 맛을 나타내는 말."],token:"b2-qm9e",bonus:true,name:"숨은 수수께끼 ②",pts:50,
   ulli:"두 번째 숨은 보너스! 연구소 식탁에 <b>빨간 글자</b>가 섞인 쪽지가 놓여 있어요.",
   mission:"빨간 글자에 주목해서 식탁 위 과일을 맞혀 보세요.",
   riddle:"식탁에 레<em>몬</em>과 <em>잡</em>채가 있고<br>그 사이에는 과일이 하나 있다.<br><br>과일은 무엇일까요?",
   qs:[{type:"text",title:"정답",sub:"과일 이름을 입력하세요.",accept:["복숭아","복숭아과일"]}],
   hints:["빨간 글자 ‘몬’과 ‘잡’의 첫소리(자음)를 보세요. ㅁ과 ㅈ이에요.","ㄱ ㄴ ㄷ ㄹ ㅁ ( ? ? ? ) ㅈ ㅊ… 자음 순서에서 ㅁ과 ㅈ 사이에 있는 세 자음으로 만든 과일!"],
   explain:"자음 순서 ㄱ ㄴ ㄷ ㄹ <b>ㅁ</b> ㅂ ㅅ ㅇ <b>ㅈ</b> ㅊ에서 ‘몬(ㅁ)’과 ‘잡(ㅈ)’ 사이에는 ㅂ·ㅅ·ㅇ이 있어요. 이 자음으로 시작하는 과일은 <b>ㅂ</b>ㅗㄱ <b>ㅅ</b>ㅜㅇ <b>ㅇ</b>ㅏ, 바로 <b>복숭아</b>예요!"},
- {no:3,id:"bonus3",token:"b3-hv4n",bonus:true,name:"숨은 수수께끼 ③",pts:50,
+ {no:3,id:"bonus3",gift:["안다미로","담은 것이 그릇에 넘치도록 많이."],token:"b3-hv4n",bonus:true,name:"숨은 수수께끼 ③",pts:50,
   ulli:"세 번째 숨은 보너스! 연구소 칠판에 <b>낱말과 숫자</b>가 짝지어 적혀 있어요. 무슨 규칙일까요?",
   mission:"규칙을 찾아 빈칸에 들어갈 숫자를 맞혀 보세요.",
   riddle:"석조 → 12<br>전기 → 78<br>사생 → <em>?</em><br><br>빈칸에 들어갈 숫자는?",
@@ -414,6 +433,15 @@ const BONUS = [
   explain:"사자성어에서 숫자 글자를 빼고 남은 두 글자예요. 일<b>석</b>이<b>조</b>(1·2) → 12, 칠<b>전</b>팔<b>기</b>(7·8) → 78, 구<b>사</b>일<b>생</b>(9·1) → <b>91</b>! 구사일생은 ‘아홉 번 죽을 뻔하다 한 번 살아난다’는 뜻이에요."}
 ];
 const ALLZ = ZONES.concat(BONUS);
+const PRETTY = BONUS.map(b=>b.gift).concat([["미리내","‘은하수’를 이르는 제주 사투리."]]);
+const PICK=()=>{try{return localStorage.getItem("umr-pick")||""}catch(e){return ""}};
+const setPick=w=>{try{w?localStorage.setItem("umr-pick",w):localStorage.removeItem("umr-pick")}catch(e){}};
+function wordCards(list,opt={}){
+ return `<div class="wcards${opt.big?" big":""}">${list.map(([w,m])=>`<button type="button" class="wcard${PICK()===w?" picked":""}" data-w="${w}"><b>${w}</b><span>${m}</span>${opt.pick?`<i>${PICK()===w?"내가 고른 낱말":"시에 쓸 낱말로 고르기"}</i>`:""}</button>`).join("")}</div>`;
+}
+function bindPick(root,onChange){
+ root.querySelectorAll(".wcard").forEach(b=>b.onclick=()=>{const w=b.dataset.w; setPick(PICK()===w?"":w); if(onChange) onChange(); });
+}
 const $app = document.getElementById("app");
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm = s => s.replace(/\s+/g,"").replace(/[.!?~]/g,"");
@@ -467,7 +495,7 @@ async function enterRoom(code){
  await Store.update(rPath("members",ME.id),{nick:ME.nick,online:true,at:here(),t:Store.ts()});
  Store.offline(rPath("members",ME.id,"online"),false);
  unRoom = Store.watch(rPath(), d=>{RD=d||{}; drawBar(); roomChanged();});
- if(here()!=="home" && myScans().includes(here())) markScan(here());
+ if(here()!=="home" && !LOCKED && document.getElementById("chk")){ addScan(here()); markScan(here()); }
 }
 async function createRoom(){
  for(let i=0;i<20;i++){
@@ -498,8 +526,9 @@ async function markSolve(zid,p,hints){
  if(o[key][zid]) return {fresh:false};
  o[key][zid]={...rec,t:Date.now()}; saveLocal(o); drawBar(); return {fresh:true};
 }
-const myScans=()=>{try{return JSON.parse(LS.get("umr-scans")||"[]")}catch(e){return []}};
-const addScan=zid=>{const a=myScans(); if(!a.includes(zid)){a.push(zid); LS.set("umr-scans",JSON.stringify(a));}};
+const scanKey=()=>"umr-scans:"+(ME.room||"solo");
+const myScans=()=>{try{return JSON.parse(LS.get(scanKey())||"[]")}catch(e){return []}};
+const addScan=zid=>{const a=myScans(); if(!a.includes(zid)){a.push(zid); LS.set(scanKey(),JSON.stringify(a));}};
 const isOpen=zid=>myScans().includes(zid) || !!(ME.room && RD && RD.scanned && RD.scanned[zid]);
 let LOCKED=null;
 function zoneState(d,zid){ return d&&d.solved&&d.solved[zid]?"v":(d&&d.scanned&&d.scanned[zid]?"s":""); }
@@ -540,7 +569,7 @@ function tickHUD(){
 function drawBar(){
  const bar=document.getElementById("rbar");
  const h=location.hash.replace("#","");
- if(["vault","teacher","print"].includes(h)){bar.hidden=true;return;}
+ if(["vault","teacher","print","words","words-all"].includes(h)){bar.hidden=true;return;}
  bar.hidden=false;
  const demo = Store.mode==="local" ? `<span class="mode">데모 모드</span>` : "";
  const d=myData(), got=gotPieces().length;
@@ -575,7 +604,7 @@ function roomChanged(){
   const br=document.getElementById("bonusrow"); if(br){ br.innerHTML=`<b class="jua">숨은 보너스 QR</b><span>교실 어딘가에 ${BONUS.length}장이 숨어 있어요. 찾으면 +50점!</span>`+BONUS.map(z=>{const got=d.bonus&&d.bonus[z.id], open=isOpen(z.id); return open?`<a class="bchip${got?" got":""}" href="#${z.id}">${got?"✓ ":""}보너스 ${z.no}</a>`:`<span class="bchip">?</span>`}).join(""); }
   const fc=document.getElementById("finalcta"); if(fc){
    const n=gotPieces().length;
-   if(d.final){ fc.hidden=false; fc.innerHTML=`<div class="fcta done">${ULLI_HEART}<div><b class="jua">최종 보안 해제 완료!</b><br><span></span> 님이 ‘우리말사랑’을 완성했어요. 큰 화면에서 순위를 확인하세요.</div></div>`; fc.querySelector("span").textContent=d.final.by||"대원"; }
+   if(d.final){ fc.hidden=false; fc.innerHTML=`<div class="fcta done">${ULLI_HEART}<div><b class="jua">최종 보안 해제 완료!</b><br><span></span> 님이 ‘우리말사랑’을 완성했어요. 되찾은 고유어를 모두 확인하세요.</div><a class="btn" href="#words" style="text-decoration:none;display:inline-flex;align-items:center">우리말 낱말 도감</a></div>`; fc.querySelector("span").textContent=d.final.by||"대원"; }
    else if(n===5){ fc.hidden=false; fc.innerHTML=`<div class="fcta">${ULLI}<div><b class="jua">조각 5개를 모두 모았어요!</b><br>마지막 보안 장치를 풀어 주세요.</div><button class="btn" type="button" id="gofin">최종 퍼즐 풀기</button></div>`; document.getElementById("gofin").onclick=openFinal; }
    else { fc.hidden=false; fc.innerHTML=`<div class="fcta dim"><div><b class="jua">암호 조각 ${n} / 5</b><br>조각을 모두 모으면 최종 퍼즐이 열려요.</div></div>`; }
   }
@@ -666,6 +695,7 @@ function openBag(){
  const g=modal(`<img class="gimg" src="${IMG.heart}" alt=""><h2 class="jua">암호 조각 가방</h2>
   <p class="muted" style="margin:0">${ME.room?`방 ${ME.room}이 함께 모은 조각이에요.`:"내가 모은 조각이에요."}</p>
   <div class="bagrid">${ZONES.map(z=>{const v=d.solved&&d.solved[z.id];return v?`<div class="pz on"><b>${z.letter}</b><span>${z.key}</span><small>${z.no}구역 · +${+v.pts||0}점</small></div>`:`<div class="pz"><b>?</b><span>${z.name}</span><small>${z.no}구역</small></div>`}).join("")}</div>
+  ${gotPieces().length?`<details class="bagw"><summary>지금까지 되찾은 고유어 ${gotPieces().reduce((a,z)=>a+z.words.length,0)}개 보기</summary>${wordCards(gotPieces().flatMap(z=>z.words))}</details>`:""}
   <p class="bsum">복원 점수 <b>${roomScore(d)}</b>점${d.final?` · 최종 해제 +${+d.final.pts||0}`:""}</p>
   <div class="row" style="flex-direction:column;align-items:stretch">
    ${d.final?`<p class="mark ok" style="text-align:center">최종 보안 해제 완료!</p>`:gotPieces().length===5?`<button class="btn" type="button" id="bf">최종 퍼즐 풀기</button>`:`<p class="muted" style="text-align:center;margin:0">조각 ${gotPieces().length}/5 · 모두 모으면 최종 퍼즐이 열려요</p>`}
@@ -707,7 +737,7 @@ function openFinal(){
    <div class="fword">${PASS.split("").map(c=>`<b>${c}</b>`).join("")}</div>
    <p style="text-align:center;margin:8px 0 0">노을 · 댓글 · 샛길 · 정구지 · 한글<br>되찾은 낱말들이 사전 순서대로 제자리를 찾았어요!<br><b style="color:var(--gold)">최종 해제 보너스 +100점</b></p>
    <p class="muted" style="text-align:center">큰 화면에서 우리 방 순위를 확인하세요.</p>
-   <button class="btn" type="button" id="fok" style="width:100%">확인</button>`;
+   <a class="btn" href="#words" id="fok" style="width:100%;text-decoration:none;display:flex;justify-content:center;align-items:center">되찾은 고유어 ${ZONES.reduce((a,z)=>a+z.words.length,0)+PRETTY.length}개 모두 보기</a>`;
   g.querySelector("#fok").onclick=()=>g.remove();
  };
 }
@@ -944,6 +974,7 @@ function unlock(z,p,by){
  <div class="panel win">
   <div class="wtop"><div class="piece"><div class="pin"><div class="pfront">?</div><div class="pback"><b>${z.letter}</b><span>열쇠 낱말 · ${z.key}</span></div></div></div>
    <div><h2>암호 조각 획득!</h2><p style="margin:4px 0 0">조각 <b>‘${z.letter}’</b>이 ${ME.room?"방 가방":"가방"}에 들어갔어요. <b>${n} / 5</b></p>${pts}</div></div>
+  <div class="wbox"><h3 class="jua">되찾은 고유어</h3><p class="muted" style="margin:0 0 8px">이 구역에서 되찾은 우리말이에요. 뜻을 소리 내어 읽어 보세요.</p>${wordCards(z.words)}</div>
   <div class="ulli" style="margin-top:16px">${ULLI_HEART}<div class="bubble"><b>울리의 해설</b><br>${z.explain}</div></div>
   <div class="rec"><b class="jua">기록원 미션</b> · 공동 응답 공간에 적기<br>${z.rec}</div>
   <div class="row" style="margin-top:14px">${n===5?`<button class="btn" type="button" id="wfin">최종 퍼즐 풀기</button>`:`<button class="btn" type="button" onclick="window.UMR_SCAN&&window.UMR_SCAN()">다른 구역 QR 찍기</button>`}<button class="btn ghost" type="button" id="wbag">가방 보기</button><a class="btn ghost" href="#" style="text-decoration:none;display:inline-flex;align-items:center">탐사 지도</a></div>
@@ -965,6 +996,7 @@ function unlockBonus(z,p,by){
  document.getElementById("win").innerHTML=`
  <div class="panel win">
   <div class="wtop"><div class="env">+${p?p.total:z.pts}</div><div><h2>숨은 보너스 획득!</h2><p style="margin:4px 0 0">방 점수에 보너스가 더해졌어요.</p>${pts}</div></div>
+  <div class="wbox"><h3 class="jua">숨은 낱말 선물</h3><p class="muted" style="margin:0 0 8px">보너스를 푼 탐험대에게 주는 예쁜 고유어예요. 시를 쓸 때 써 보세요!</p>${wordCards([z.gift])}</div>
   <div class="ulli" style="margin-top:16px">${ULLI_HEART}<div class="bubble"><b>울리의 해설</b><br>${z.explain}</div></div>
   <div class="row" style="margin-top:14px"><button class="btn" type="button" onclick="window.UMR_SCAN&&window.UMR_SCAN()">QR 찍으러 가기</button><a class="btn ghost" href="#" style="text-decoration:none;display:inline-flex;align-items:center">탐사 지도</a></div>
  </div>`;
@@ -1005,7 +1037,7 @@ function vault(){
    <div><h2 class="jua vh">실시간 소식</h2><ul class="feed" id="feed"><li class="muted">아직 소식이 없어요.</li></ul></div>
   </div>
   <div class="rule"><b class="jua" style="font-size:20px">게임 규칙</b><br>구역 해제 <b>+100</b> · 힌트 없이 <b>+30</b> · 빨리 풀수록 시간 보너스 <b>최대 +50</b> · 힌트 1번 <b>−20</b> · 숨은 보너스 QR <b>+50</b> · 최종 보안 해제 <b>+100</b><br>틀리면 보안 장치가 10초 잠겨요. 최종 해제를 먼저 한 방이 1등, 그다음은 점수 순이에요.</div>
-  <p class="muted noprint" style="margin-top:24px"><a href="#" style="color:#cfe7e6">← 탐사 지도</a></p>
+  <p class="muted noprint" style="margin-top:24px"><a href="#words-all" style="color:#cfe7e6">우리말 낱말 도감(활동 3용)</a> · <a href="#" style="color:#cfe7e6">← 탐사 지도</a></p>
  </div></section>`;
  document.getElementById("ts").onclick=()=>{
   const g=GAME||{}, dur=g.dur||DUR0;
@@ -1031,7 +1063,7 @@ function vault(){
   document.getElementById("gi").style.width=pct+"%"; document.getElementById("pc").textContent=pct+"%";
   document.getElementById("gm").textContent = rows.length?`${rows.length}개 방 중 ${done}개 방이 최종 보안을 해제했어요.`:"방이 만들어지면 여기에 표시돼요.";
   const vw=document.getElementById("vw");
-  vw.innerHTML = rows.length&&done===rows.length ? `<div class="ulli" style="max-width:760px">${ULLI_HEART}<div class="bubble"><b>울리</b><br>모든 탐험대가 <b>우리말사랑</b>을 완성했어요! 노을, 댓글, 샛길, 정구지, 한글. 되찾은 낱말 덕분에 기억 저장소가 <b>70%</b> 복원되었어요!</div></div>` : "";
+  vw.innerHTML = rows.length&&done===rows.length ? `<div class="ulli" style="max-width:760px">${ULLI_HEART}<div class="bubble"><b>울리</b><br>모든 탐험대가 <b>우리말사랑</b>을 완성했어요! 되찾은 낱말 덕분에 기억 저장소가 <b>70%</b> 복원되었어요! 이제 이 고유어로 새로운 표현을 만들어 볼까요?<br><a class="btn" href="#words-all" style="margin-top:10px;text-decoration:none;display:inline-flex">우리말 낱말 도감 열기</a></div></div>` : "";
   if(!rows.length){b.innerHTML=`<p class="muted" style="color:#cfe7e6">아직 만들어진 방이 없어요.</p>`;}
   else b.innerHTML=rows.map((r,i)=>`<div class="r${r.fin!=null?" fin":""}"><span class="rk">${i+1}</span><span class="code" style="font-family:Jua;font-size:22px;color:#ffb3a1">${r.c}</span><span class="slots">${ZONES.map(z=>{const v=zoneState(r.d,z.id)==="v";return `<i class="${v?"on":""}">${v?z.letter:""}</i>`}).join("")}</span><b class="sc">${r.score}점</b><span class="st">${r.fin!=null?"최종 해제!":`${r.n}/5`}</span><span class="nm" data-names="${i}"></span></div>`).join("");
   rows.forEach((r,i)=>{const el=b.querySelector(`[data-names="${i}"]`); if(el) el.textContent=`${r.names.join(", ")} · ${r.on}명 접속${r.bon?` · 보너스 ${r.bon}개`:""}`;});
@@ -1047,7 +1079,7 @@ function teacher(){
  const sorted=[...ZONES].sort((a,b)=>a.key.localeCompare(b.key,"ko"));
  $app.innerHTML=`
  <section class="band top"><div class="wrap"><span class="tag">교사용 · 참가자 화면에 띄우지 마세요</span><h1>정답 · 준비 · 운영</h1>
-  <div class="row" style="margin-top:12px"><span class="htimer big" data-timer></span><a class="btn ghost" href="#vault" style="text-decoration:none;display:inline-flex;align-items:center">큰 화면(타이머·순위) 열기</a><a class="btn ghost" href="#print" style="text-decoration:none;display:inline-flex;align-items:center">인쇄물</a></div></div>${WAVES}</section>
+  <div class="row" style="margin-top:12px"><span class="htimer big" data-timer></span><a class="btn ghost" href="#vault" style="text-decoration:none;display:inline-flex;align-items:center">큰 화면(타이머·순위) 열기</a><a class="btn ghost" href="#words-all" style="text-decoration:none;display:inline-flex;align-items:center">낱말 도감(활동 3)</a><a class="btn ghost" href="#print" style="text-decoration:none;display:inline-flex;align-items:center">인쇄물</a></div></div>${WAVES}</section>
  <section class="band"><div class="wrap">
   <div class="panel" style="margin-bottom:16px;border:2px solid var(--coral)">
    <div class="row" style="justify-content:space-between"><h2 class="jua" style="font-size:26px">방별 미션 현황</h2><span class="muted" id="tbm"></span></div>
@@ -1081,7 +1113,7 @@ function teacher(){
 
   <h2 class="jua sec">운영 흐름 (탐사 8분 + 마무리 4분)</h2>
   <div class="panel"><ol style="margin:0;padding-left:1.3em">
-   <li>참가자: 첫 화면 → 방 만들기(친구는 초대 QR로 입장) → 카메라가 켜지면 교실 QR 찍기</li>
+   <li>참가자: 첫 화면 → 방 만들기(친구는 초대 QR로 입장) → 카메라가 켜지면 교실 QR 찍기. 같은 방 친구가 찍은 구역은 모두의 화면에서 함께 열려요</li>
    <li>큰 화면에서 <b>탐사 시작</b> → 모든 휴대폰 타이머가 함께 8:00부터 줄어요</li>
    <li>구역을 풀면 조각이 방 가방에 들어가고, 큰 화면 순위·소식이 바로 바뀌어요. 틀리면 10초 잠김</li>
    <li>남은 1분: 모든 휴대폰에 울리 경보</li>
@@ -1152,6 +1184,10 @@ function printPage(){
    <p class="pnote"><b>점수</b> 해제 +100 · 노힌트 +30 · 시간 보너스 최대 +50 · 힌트 −20 · 숨은 보너스 +50 · 최종 해제 +100 · 오답 시 10초 잠김. 순위는 최종 해제 순 → 점수 순.</p>
    <div class="pflow"><b>준비</b><ol><li>QR 한 장을 잘라 구역 QR 5장은 구역마다, 보너스 QR 3장은 책상 밑·칠판 뒤 등에 숨기기</li><li>큰 화면: 주소 끝 <b>#vault</b> (타이머·순위·실시간 소식) / 교사 기기: <b>#teacher</b> (방별 미션 현황)</li><li>공동 응답 공간(패들렛 등)에 구역별 칸 5개</li></ol>
    <b>진행</b><ol><li>방 만들기 → 카메라로 QR 찍기, 친구는 초대 QR로 입장</li><li>큰 화면 ‘탐사 시작’ → 모두의 타이머 8:00</li><li>구역 해제 → 조각 모으기(같은 방 공유) → 휴대폰에서 최종 퍼즐</li><li>큰 화면 순위 발표 → 모든 방 해제 시 복원율 70%</li></ol></div>${brand}</section>
+
+  <section class="sheet"><div class="shead"><b>③ 오늘 되찾은 고유어</b><span>활동 3 시 쓰기용 · 한 낱말을 골라 ○ 하세요</span></div>
+   <div class="pwords">${ZONES.map(z=>`<div class="pwg"><div class="pwh">DATA ZONE 0${z.no} · ${z.name}</div>${z.words.map(([w,m])=>`<div class="pw"><span class="pck"></span><b>${w}</b><span>${m}</span></div>`).join("")}</div>`).join("")}<div class="pwg"><div class="pwh">숨은 보너스 · 예쁜 고유어</div>${PRETTY.map(([w,m])=>`<div class="pw"><span class="pck"></span><b>${w}</b><span>${m}</span></div>`).join("")}</div></div>
+   <div class="pmemo"><b>내가 고른 낱말</b><span class="pline"></span><b>떠오르는 장면</b><span class="pline"></span></div>${brand}</section>
  </div>`;
  document.getElementById("pbase").textContent=PB;
  document.getElementById("pp").onclick=()=>{ try{ window.print(); }catch(e){} };
@@ -1173,6 +1209,32 @@ function lockedPage(z){
  </div></section>`;
 }
 
+function wordsPage(all){
+ const total=ZONES.reduce((a,z)=>a+z.words.length,0)+PRETTY.length;
+ const draw=()=>{
+  const d=myData(), full=all||!!d.final;
+  const lockedCards=(n,label)=>`<div class="wcards big">${Array.from({length:n},()=>`<div class="wcard wlock"><b>?</b><span>${label}</span></div>`).join("")}</div>`;
+  const zoneBlock=z=>{const got=d.solved&&d.solved[z.id]; return (full||got)?wordCards(z.words,{pick:true,big:true}):lockedCards(z.words.length,"이 구역을 풀면 나타나요");};
+  const prettyList=PRETTY.filter((w,i)=>full||(i<BONUS.length&&d.bonus&&d.bonus[BONUS[i].id]));
+  const pk=PICK();
+  $app.innerHTML=`
+  <section class="band top"><div class="wrap"><span class="tag">MISSION 02 COMPLETE</span><h1>우리말 낱말 도감</h1>
+   <p class="lead">탐험대가 다섯 구역과 숨은 보너스에서 되찾은 고유어 <b>${total}개</b>예요. 활동 3에서 이 가운데 <b>한 낱말</b>을 골라 시를 써요. 마음에 드는 낱말 카드를 눌러 골라 두세요.</p>
+   <div class="pickbar">${pk?`${face("heart")}<div><small>내가 고른 낱말</small><b class="jua">${pk}</b></div><button type="button" class="btn ghost" id="unpick">다시 고르기</button>`:`${face("think")}<div><small>아직 고르지 않았어요</small><b class="jua">어떤 낱말로 시를 써 볼까요?</b></div>`}</div>
+  </div>${WAVES}</section>
+  <section class="band"><div class="wrap">
+   ${full?"":`<p class="muted" style="color:#cfe7e6">아직 풀지 않은 구역의 낱말은 ?로 가려져 있어요. 최종 보안을 해제하면 모두 열려요.</p>`}
+   ${ZONES.map(z=>`<div class="wgroup"><h2 class="jua"><span>DATA ZONE 0${z.no}</span>${z.name}</h2>${zoneBlock(z)}</div>`).join("")}
+   <div class="wgroup"><h2 class="jua"><span>HIDDEN BONUS</span>시를 쓰기 좋은 예쁜 고유어</h2>${prettyList.length?wordCards(prettyList,{pick:true,big:true}):""}${PRETTY.length-prettyList.length?lockedCards(PRETTY.length-prettyList.length,"숨은 보너스를 풀면 나타나요"):""}</div>
+   <p class="muted" style="margin-top:20px">뜻풀이는 국어사전 뜻을 쉽게 풀어 쓴 거예요. 시를 쓰기 전에 사전에서 한 번 더 찾아보세요. <a href="${STDICT}" target="_blank" rel="noopener" style="color:var(--gold)">표준국어대사전 ↗</a></p>
+   <p class="muted noprint" style="margin-top:14px"><a href="#" style="color:#cfe7e6">← 탐사 지도</a></p>
+  </div></section>`;
+  bindPick($app,draw);
+  const u=document.getElementById("unpick"); if(u) u.onclick=()=>{setPick("");draw();};
+ };
+ draw();
+}
+
 function route(){
  if(SCAN) stopScan();
  let h=location.hash.replace("#",""); let z=ALLZ.find(z=>z.token===h);
@@ -1182,7 +1244,7 @@ function route(){
  window._vaultTick=null;
  LOCKED=null;
  if(z && !isOpen(z.id)){ LOCKED=z.id; lockedPage(z); window.scrollTo(0,0); drawBar(); if(!ME.room && !ME.solo) openGate(); return; }
- if(z) zone(z); else if(h==="vault") vault(); else if(h==="teacher") teacher(); else if(h==="print") printPage(); else home();
+ if(z) zone(z); else if(h==="words") wordsPage(false); else if(h==="words-all") wordsPage(true); else if(h==="vault") vault(); else if(h==="teacher") teacher(); else if(h==="print") printPage(); else home();
  window.scrollTo(0,0);
  drawBar(); roomChanged();
  if(ME.room){ if(z) markScan(z.id); else if(h==="") Store.update(rPath("members",ME.id),{at:"home",online:true}); }
