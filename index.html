@@ -362,6 +362,14 @@ button.pz{cursor:pointer}button.pz:disabled{opacity:.25}
 .tth{display:flex;align-items:center;gap:14px}.tth #tsum{margin-left:auto}
 .tnewbtn{font-family:Jua;font-size:20px;padding:6px 16px;border-radius:12px;border:1.5px solid rgba(243,201,105,.7);background:rgba(243,201,105,.12);color:#ffe3a3;cursor:pointer}.tnewbtn:hover{background:rgba(243,201,105,.25)}
 @media(min-width:901px){.trow.tidle{grid-template-columns:auto auto minmax(0,1fr) auto}.tidle .tmem .muted{font-size:var(--fs,22px)}}
+.gate.rules .box{width:min(94vw,1400px);min-height:min(86vh,900px);display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,4vh,56px) clamp(28px,4vw,72px);border-width:3px;border-radius:28px}
+.gate.rules #rp{display:flex;flex-direction:column;align-items:center;flex:1;justify-content:center}
+.gate.rules .gimg{width:auto;height:clamp(140px,28vh,300px);max-width:none;margin:0 auto 10px;display:block}
+.gate.rules .cel-k{font-size:clamp(22px,3vh,32px)}
+.gate.rules h2{font-size:clamp(48px,8vh,88px)!important;margin:6px 0 14px}
+.gate.rules .rtext{font-size:clamp(28px,4.4vh,48px);line-height:1.5;max-width:30ch;word-break:keep-all}
+.gate.rules .row{width:100%;margin-top:clamp(20px,4vh,44px)!important}
+.gate.rules .row .btn{font-size:clamp(24px,3.4vh,36px);min-height:clamp(60px,8vh,88px);padding:0 1.4em;border-radius:18px}
 /* ===== A4 인쇄물 ===== */
 .sheets{display:grid;justify-content:center;gap:24px;padding:24px 12px 60px;overflow-x:auto}
 .sheet{position:relative;width:210mm;height:297mm;padding:12mm 11mm 14mm;background:#fff;color:#1b2756;box-shadow:0 10px 40px rgba(0,0,0,.5);font-family:"Gowun Dodum","Noto Sans KR",sans-serif;overflow:hidden;color-scheme:light}
