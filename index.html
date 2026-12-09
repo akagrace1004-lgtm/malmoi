@@ -329,6 +329,36 @@ button.pz{cursor:pointer}button.pz:disabled{opacity:.25}
 @media(max-width:600px){.dcard{flex-wrap:wrap}.dcard div{flex:1 1 60%}.dcard i{width:100%;text-align:center}}
 @media(max-width:900px){.ttop{grid-template-columns:1fr}.tlinks{text-align:left;flex-direction:row;flex-wrap:wrap;gap:12px}.tmain{grid-template-columns:1fr}.tqr{position:static}.trow{grid-template-columns:auto auto 1fr auto}.trow .tmem{grid-column:1/-1}.trow .tpc{grid-column:1/3}}
 
+/* ===== 교사 화면: 화면 가득 ===== */
+@media(min-width:901px){
+ .tdash{height:100vh;display:flex;flex-direction:column;padding:14px 20px 16px;overflow:hidden}
+ .ttop{flex:none;padding:10px 22px}
+ .ttime .timer{font-size:clamp(70px,11vh,130px)}
+ .tset span{font-size:26px}.tset .btn{font-size:18px;min-height:50px;padding:6px 14px}
+ .tctl .btn.big{font-size:32px;min-height:80px;padding:10px 40px}.tctl .btn.ghost{font-size:20px;min-height:60px}
+ .tlinks{font-size:17px;gap:6px}
+ .tmain{flex:1;min-height:0;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);margin-top:14px}
+ .tteams{display:flex;flex-direction:column;min-height:0}
+ .tth{flex:none;margin-bottom:8px}.tth h2{font-size:clamp(24px,3.2vh,36px)}#tsum{font-size:clamp(16px,2.2vh,24px);color:#dcd4c2}
+ #tlist{flex:1;min-height:0;grid-template-rows:repeat(var(--n,5),minmax(0,1fr));gap:clamp(5px,1vh,10px)}
+ .trow{min-height:0;height:100%;padding:0 clamp(12px,1.4vw,24px);gap:0 clamp(10px,1.2vw,22px);grid-template-columns:auto auto auto minmax(0,1fr) auto}
+ .trk{font-size:calc(var(--rh,80px)*.46);min-width:1.1em}
+ .tname{font-size:calc(var(--rh,80px)*.42)}
+ .tcode{font-size:calc(var(--rh,80px)*.46);padding:.05em .35em}
+ .tmem{gap:calc(var(--rh,80px)*.08);align-content:center;max-height:100%;overflow:hidden}
+ .tmem .chip{font-family:Jua;font-weight:700;font-size:var(--fs,22px);padding:.12em .6em;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff;-webkit-text-stroke:.035em #fff;text-shadow:0 1px 3px rgba(0,0,0,.55);opacity:1}
+ .tmem .muted{font-size:var(--fs,22px)}
+ .tmem .chip.off{opacity:1}
+ .tmem{flex-wrap:nowrap}
+ .tcnt{font-size:calc(var(--rh,80px)*.34)}
+ .tpc i{width:calc(var(--rh,80px)*.42);height:calc(var(--rh,80px)*.42);font-size:calc(var(--rh,80px)*.28)}
+ .tsc{font-size:calc(var(--rh,80px)*.24)}.tsc b{font-size:calc(var(--rh,80px)*.5)}.tsc em{font-size:calc(var(--rh,80px)*.18)}
+ .tqr{position:static;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px}
+ .tqr h2{font-size:clamp(26px,3.6vh,40px)}
+ .eqr{width:min(100%,calc(100vh - 380px))}
+ .tqr p{font-size:clamp(18px,2.6vh,28px);line-height:1.45}.tqr small{font-size:14px}
+}
+
 /* ===== A4 인쇄물 ===== */
 .sheets{display:grid;justify-content:center;gap:24px;padding:24px 12px 60px;overflow-x:auto}
 .sheet{position:relative;width:210mm;height:297mm;padding:12mm 11mm 14mm;background:#fff;color:#1b2756;box-shadow:0 10px 40px rgba(0,0,0,.5);font-family:"Gowun Dodum","Noto Sans KR",sans-serif;overflow:hidden;color-scheme:light}
@@ -1168,8 +1198,20 @@ function teacherDash(){
  drawTeams(); tickHUD();
 }
 let lastOrder=[];
+function sizeTeams(){
+ const box=document.getElementById("tlist"); if(!box) return;
+ const n=box.children.length||1; box.style.setProperty("--n",n);
+ const first=box.firstElementChild; const rh=first?first.getBoundingClientRect().height:80;
+ box.style.setProperty("--rh",Math.max(40,Math.min(160,rh))+"px");
+ const maxMem=Math.max(1,...[...box.querySelectorAll(".tmem")].map(m=>m.querySelectorAll(".chip").length));
+ const w=(box.querySelector(".tmem")||box).getBoundingClientRect().width||600;
+ const byH=rh*.4, byW=(w-8)/(maxMem*4.7);
+ box.style.setProperty("--fs",Math.max(15,Math.min(40,byH,byW))+"px");
+}
+window.addEventListener("resize",()=>{ if(document.getElementById("tlist")) sizeTeams(); });
 function drawTeams(){
  const box=document.getElementById("tlist"); if(!box||!hasSession()) return;
+ box.style.setProperty("--n",Object.keys(GAME.teams).length);
  const teams=Object.entries(GAME.teams).sort((a,b)=>a[0].localeCompare(b[0]));
  let rows=teams.map(([t,c])=>{const d=ALLR[c]||{}; return {t,c,d,score:roomScore(d),n:ZONES.filter(z=>d.solved&&d.solved[z.id]).length,bon:Object.keys(d.bonus||{}).length,fin:d.final&&typeof d.final.t==="number"?d.final.t:null,mem:Object.values(d.members||{}).sort((a,b)=>(a.t||0)-(b.t||0))};});
  const live=started();
@@ -1180,10 +1222,11 @@ function drawTeams(){
  box.innerHTML=rows.map((r,i)=>`<div class="trow${live&&i===0&&r.score>0?" tlead":""}" data-t="${r.t}">
    ${live?`<span class="trk">${i+1}</span>`:""}<span class="tname jua">${r.t}팀</span><span class="tcode">${r.c}</span>
    <span class="tmem" data-m="${r.t}"></span>
-   ${live?`<span class="tpc">${ZONES.map(z=>`<i class="${r.d.solved&&r.d.solved[z.id]?"on":""}">${r.d.solved&&r.d.solved[z.id]?z.letter:""}</i>`).join("")}</span><span class="tsc"><b>${r.score}</b>점${r.fin!=null?"<em>최종 해제</em>":""}</span>`:`<span class="tcnt">${r.mem.length}명</span>`}
+   ${live?`<span class="tsc"><b>${r.score}</b>점${r.fin!=null?"<em>최종 해제</em>":""}</span>`:`<span class="tcnt">${r.mem.length}명</span>`}
   </div>`).join("");
  rows.forEach(r=>{ const el=box.querySelector(`[data-m="${r.t}"]`); if(el) el.innerHTML=r.mem.length?r.mem.map(m=>`<span class="chip${m.online?"":" off"}"></span>`).join(""):`<span class="muted">아직 아무도 없어요</span>`;
   el&&el.querySelectorAll(".chip").forEach((c,i)=>c.textContent=r.mem[i].nick||"대원"); });
+ sizeTeams();
  if(!REDUCED) box.querySelectorAll(".trow").forEach(el=>{ const o=old[el.dataset.t]; if(o==null) return; const dy=o-el.getBoundingClientRect().top; if(!dy) return;
   el.animate([{transform:`translateY(${dy}px)`},{transform:"none"}],{duration:600,easing:"cubic-bezier(.2,.8,.2,1)"}); });
 }
