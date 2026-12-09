@@ -359,6 +359,9 @@ button.pz{cursor:pointer}button.pz:disabled{opacity:.25}
  .tqr p{font-size:clamp(18px,2.6vh,28px);line-height:1.45}.tqr small{font-size:14px}
 }
 
+.tth{display:flex;align-items:center;gap:14px}.tth #tsum{margin-left:auto}
+.tnewbtn{font-family:Jua;font-size:20px;padding:6px 16px;border-radius:12px;border:1.5px solid rgba(243,201,105,.7);background:rgba(243,201,105,.12);color:#ffe3a3;cursor:pointer}.tnewbtn:hover{background:rgba(243,201,105,.25)}
+@media(min-width:901px){.trow.tidle{grid-template-columns:auto auto minmax(0,1fr) auto}.tidle .tmem .muted{font-size:var(--fs,22px)}}
 /* ===== A4 인쇄물 ===== */
 .sheets{display:grid;justify-content:center;gap:24px;padding:24px 12px 60px;overflow-x:auto}
 .sheet{position:relative;width:210mm;height:297mm;padding:12mm 11mm 14mm;background:#fff;color:#1b2756;box-shadow:0 10px 40px rgba(0,0,0,.5);font-family:"Gowun Dodum","Noto Sans KR",sans-serif;overflow:hidden;color-scheme:light}
@@ -1167,10 +1170,10 @@ function teacherDash(){
    <div class="ttime"><div class="timer" data-timer id="tt"></div>
     <div class="tset" id="tset"><button type="button" class="btn ghost" id="tm">−1분</button><span id="tmin"></span><button type="button" class="btn ghost" id="tpl">+1분</button></div></div>
    <div class="tctl"><button class="btn big" id="ts" type="button">탐사 시작</button><button class="btn ghost" id="tr" type="button">타이머 처음으로</button></div>
-   <div class="tlinks"><a href="#answers">정답·운영</a><a href="#print">인쇄물</a><a href="#words-all">낱말 도감</a><button type="button" class="linkbtn" id="tnew">새 수업(모둠 다시 정하기)</button></div>
+   <div class="tlinks"><a href="#answers">정답·운영</a><a href="#print">인쇄물</a><a href="#words-all">낱말 도감</a></div>
   </div>
   <div class="tmain">
-   <div class="tteams"><div class="tth"><h2 class="jua">모둠 · 접속 번호</h2><span class="muted" id="tsum"></span></div><div id="tlist"></div></div>
+   <div class="tteams"><div class="tth"><h2 class="jua">모둠 · 접속 번호</h2><button type="button" class="tnewbtn" id="tnew">모둠 다시 정하기</button><span class="muted" id="tsum"></span></div><div id="tlist"></div></div>
    <div class="tqr"><h2 class="jua">학생 입장 QR</h2><div id="eqr" class="eqr"></div><p>휴대폰 카메라로 찍고<br><b>접속 번호</b>와 <b>이름</b>을 입력하세요</p><small>${esc(BASE)}</small></div>
   </div>
   <div class="talert" id="ta">${ULLI_WORRY}<span id="tat">1분 남았어요!</span></div>
@@ -1219,7 +1222,7 @@ function drawTeams(){
  const old={}; box.querySelectorAll(".trow").forEach(el=>old[el.dataset.t]=el.getBoundingClientRect().top);
  const people=rows.reduce((a,r)=>a+r.mem.length,0);
  document.getElementById("tsum").textContent=`${rows.length}개 모둠 · ${people}명 입장`;
- box.innerHTML=rows.map((r,i)=>`<div class="trow${live&&i===0&&r.score>0?" tlead":""}" data-t="${r.t}">
+ box.innerHTML=rows.map((r,i)=>`<div class="trow${live?" tlive":" tidle"}${live&&i===0&&r.score>0?" tlead":""}" data-t="${r.t}">
    ${live?`<span class="trk">${i+1}</span>`:""}<span class="tname jua">${r.t}팀</span><span class="tcode">${r.c}</span>
    <span class="tmem" data-m="${r.t}"></span>
    ${live?`<span class="tsc"><b>${r.score}</b>점${r.fin!=null?"<em>최종 해제</em>":""}</span>`:`<span class="tcnt">${r.mem.length}명</span>`}
